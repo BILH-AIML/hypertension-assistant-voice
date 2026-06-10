@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  hypertension-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hypertension-assistant
+    ports:
+      - "8100:8100"
+    env_file:
+      - .env
+    restart: unless-stopped

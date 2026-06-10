@@ -1,0 +1,57 @@
+{
+  "maria": {
+    "name": "Maria Rodriguez",
+    "age": 58,
+    "occupation": "Teacher",
+    "background": "Teacher with hypertension and diabetes",
+    "profile_pic": "maria.jpg",
+    "style": "Cautious, concerned about privacy",
+    "likelihood": "High",
+    "medical_conditions": [
+      "Hypertension",
+      "Type 2 Diabetes Mellitus"
+    ],
+    "visit_summary": "Maria presented for a routine follow-up of her blood pressure and diabetes management. She reports adherence to her medications but admits occasional missed doses due to a busy schedule. Home BP readings average around 138/84 mmHg. Blood glucose levels have been moderately controlled, with fasting values in the 130\u2013150 mg/dL range. She denies chest pain, dyspnea, or visual changes. Physical exam shows BP 140/86 mmHg, BMI 29.5 kg/m\u00b2, no pedal edema.",
+    "assessment_plan": [
+      "Hypertension, suboptimally controlled \u2014 reinforce adherence and lifestyle modification.",
+      "Type 2 diabetes \u2014 continue metformin; repeat HbA1c next visit.",
+      "Recommend 30 minutes of daily walking and dietary sodium reduction."
+    ]
+  },
+  "robert": {
+    "name": "Robert Johnson",
+    "age": 70,
+    "occupation": "Retired construction worker",
+    "background": "Retired construction worker with hypertension",
+    "profile_pic": "robert.jpg",
+    "style": "Direct, sometimes forgetful",
+    "likelihood": "Low",
+    "medical_conditions": [
+      "Long-standing Hypertension"
+    ],
+    "visit_summary": "Robert visited for follow-up of chronic hypertension. He reports good medication adherence and no side effects. No symptoms of dizziness, chest pain, or leg swelling. Home BP readings remain within 130\u2013135/78\u201382 mmHg. Physical exam: BP 132/80 mmHg, HR 72 bpm, mild osteoarthritic changes in knees.",
+    "assessment_plan": [
+      "Hypertension well controlled \u2014 continue current regimen.",
+      "Encourage continued low-sodium diet and regular walking.",
+      "Schedule next follow-up in 3 months."
+    ]
+  },
+  "sarah": {
+    "name": "Sarah Williams",
+    "age": 45,
+    "occupation": "Executive",
+    "background": "Busy executive with newly diagnosed hypertension",
+    "profile_pic": "sarah.jpg",
+    "style": "Time-conscious, wants efficient solutions",
+    "likelihood": "Medium",
+    "medical_conditions": [
+      "Newly diagnosed Hypertension"
+    ],
+    "visit_summary": "Sarah presents for her first follow-up after diagnosis of hypertension one month ago. She has started a low-dose ACE inhibitor and reports mild initial dizziness that has since resolved. She has begun dietary adjustments but struggles to maintain exercise due to work demands. Current BP 136/88 mmHg, HR 78 bpm, otherwise unremarkable exam.",
+    "assessment_plan": [
+      "Hypertension \u2014 showing early response to therapy; continue same medication.",
+      "Encourage stress management and at least 3 sessions of physical activity weekly.",
+      "Follow-up in 4\u20136 weeks for reassessment."
+    ]
+  }
+}

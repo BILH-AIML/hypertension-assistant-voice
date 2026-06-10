@@ -1,0 +1,107 @@
+{
+  "family": "hypertension-assistant",
+  "executionRoleArn": "arn:aws:iam::YOUR_ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::YOUR_ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "networkMode": "awsvpc",
+  "containerDefinitions": [
+    {
+      "name": "hypertension-assistant-app",
+      "image": "YOUR_ECR_REPO_URI:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8100,
+          "hostPort": 8100,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "CHAINLIT_PORT",
+          "value": "8100"
+        },
+        {
+          "name": "PYTHONUNBUFFERED",
+          "value": "1"
+        },
+        {
+          "name": "AWS_DEFAULT_REGION",
+          "value": "REGION"
+        },
+        {
+          "name": "AZURE_OPENAI_API_KEY",
+          "value": "YOUR_AZURE_OPENAI_API_KEY"
+        },
+        {
+          "name": "AZURE_OPENAI_ENDPOINT",
+          "value": "YOUR_AZURE_OPENAI_ENDPOINT"
+        },
+        {
+          "name": "AZURE_OPENAI_DEPLOYMENT",
+          "value": "YOUR_AZURE_OPENAI_DEPLOYMENT"
+        },
+        {
+          "name": "AZURE_SEARCH_ENDPOINT",
+          "value": "YOUR_AZURE_SEARCH_ENDPOINT"
+        },
+        {
+          "name": "AZURE_SEARCH_INDEX",
+          "value": "YOUR_AZURE_SEARCH_INDEX"
+        },
+        {
+          "name": "AZURE_SEARCH_API_KEY",
+          "value": "YOUR_AZURE_SEARCH_API_KEY"
+        },
+        {
+          "name": "AZURE_SEARCH_SEMANTIC_CONFIGURATION",
+          "value": "YOUR_AZURE_SEARCH_SEMANTIC_CONFIGURATION"
+        },
+        {
+          "name": "AZURE_SEARCH_IDENTIFIER_FIELD",
+          "value": "YOUR_AZURE_SEARCH_IDENTIFIER_FIELD"
+        },
+        {
+          "name": "AZURE_SEARCH_CONTENT_FIELD",
+          "value": "YOUR_AZURE_SEARCH_CONTENT_FIELD"
+        },
+        {
+          "name": "AZURE_SEARCH_TITLE_FIELD",
+          "value": "YOUR_AZURE_SEARCH_TITLE_FIELD"
+        },
+        {
+          "name": "AZURE_SEARCH_EMBEDDING_FIELD",
+          "value": "YOUR_AZURE_SEARCH_EMBEDDING_FIELD"
+        },
+        {
+          "name": "AZURE_SEARCH_USE_VECTOR_QUERY",
+          "value": "YOUR_AZURE_SEARCH_USE_VECTOR_QUERY"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/hypertension-assistant",
+          "awslogs-region": "REGION",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "curl -f http://localhost:8100/ -H 'Accept: text/html' || exit 1"
+        ],
+        "interval": 30,
+        "timeout": 10,
+        "retries": 5,
+        "startPeriod": 180
+      },
+      "memoryReservation": 1024,
+      "cpu": 512
+    }
+  ],
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "512",
+  "memory": "1024"
+}
